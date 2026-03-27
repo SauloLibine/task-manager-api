@@ -1,0 +1,11 @@
+title,description
+Aprender Node.js,Estudar os fundamentos de Node.js e async/await
+Implementar API REST,Criar uma API completa com Express.js
+Configurar banco de dados,Integrar MongoDB ou PostgreSQL
+Adicionar autenticação,Implementar JWT para autenticação
+Criar testes,Escrever testes unitários e de integração
+Documentar API,Criar documentação com Swagger
+Implementar cache,Usar Redis para melhorar performance
+Deploy da aplicação,Fazer deploy em produção
+Monitores e logging,Implementar sistema de logs e monitoring
+Otimizar queries,Melhorar performance das consultas

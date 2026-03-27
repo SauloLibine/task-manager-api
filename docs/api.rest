@@ -1,0 +1,166 @@
+### API REST de Tarefas - Rest Client
+### Instale a extensão "REST Client" no VS Code para usar
+
+@host = http://localhost:3000
+@apiBase = {{host}}/api
+
+### =============================================
+### HEALTH CHECK E DOCUMENTAÇÃO
+### =============================================
+
+### Health Check
+GET {{host}}/health
+
+### Documentação da API
+GET {{host}}/api/docs
+
+### =============================================
+### CRUD DE TAREFAS
+### =============================================
+
+### Listar todas as tarefas
+GET {{apiBase}}/tasks
+
+### Listar com paginação (página 1, 5 itens)
+GET {{apiBase}}/tasks?page=1&pageSize=5
+
+### Filtrar por título
+GET {{apiBase}}/tasks?title=API
+
+### Filtrar por descrição
+GET {{apiBase}}/tasks?description=Node
+
+### Filtrar tarefas concluídas
+GET {{apiBase}}/tasks?completed=true
+
+### Criar uma nova tarefa
+POST {{apiBase}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Aprender Express.js",
+  "description": "Estudar o framework Express e criar middlewares customizados"
+}
+
+### Criar outra tarefa para testes
+POST {{apiBase}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Implementar API REST",
+  "description": "Criar uma API completa com CRUD de tarefas"
+}
+
+### Obter tarefa específica (substitua o ID)
+GET {{apiBase}}/tasks/550e8400-e29b-41d4-a716-446655440000
+
+### Atualizar tarefa (substitua o ID)
+PUT {{apiBase}}/tasks/550e8400-e29b-41d4-a716-446655440000
+Content-Type: application/json
+
+{
+  "title": "API Express.js - Atualizada",
+  "description": "Descrição atualizada"
+}
+
+### Marcar tarefa como concluída (substitua o ID)
+PATCH {{apiBase}}/tasks/550e8400-e29b-41d4-a716-446655440000/complete
+
+### Deletar tarefa (substitua o ID)
+DELETE {{apiBase}}/tasks/550e8400-e29b-41d4-a716-446655440000
+
+### =============================================
+### IMPORTAÇÃO DE TAREFAS
+### =============================================
+
+### Importar tarefas via JSON
+POST {{apiBase}}/tasks/import/json
+Content-Type: application/json
+
+{
+  "tasks": [
+    {
+      "title": "Aprender Docker",
+      "description": "Containerizar aplicações Node.js"
+    },
+    {
+      "title": "Implementar autenticação",
+      "description": "Adicionar JWT para autenticação"
+    },
+    {
+      "title": "Criar testes unitários",
+      "description": "Testes com Jest e Supertest"
+    }
+  ]
+}
+
+### Importar tarefas via CSV
+### Certifique-se de que o arquivo example-tasks.csv existe
+POST {{apiBase}}/tasks/import/csv
+Content-Type: text/csv
+
+< ./example-tasks.csv
+
+### =============================================
+### TESTES DE VALIDAÇÃO E ERROS
+### =============================================
+
+### Erro: Campo obrigatório faltando
+POST {{apiBase}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Sem descrição"
+}
+
+### Erro: Campos vazios
+POST {{apiBase}}/tasks
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": ""
+}
+
+### Erro: Title muito longo
+POST {{apiBase}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Este é um título muito longo que excede 255 caracteres, portanto deverá retornar um erro de validação informando que o título é muito longo para ser aceito pela API",
+  "description": "Descrição válida"
+}
+
+### Erro: ID inválido
+GET {{apiBase}}/tasks/id-invalido
+
+### Erro: Tarefa não encontrada (com ID UUID válido mas inexistente)
+GET {{apiBase}}/tasks/550e8400-e29b-41d4-a716-446655440001
+
+### =============================================
+### DICAS DE USO
+### =============================================
+
+### No VS Code com REST Client:
+### 1. Pressione "Send Request" acima de cada requisição
+### 2. Ou use Ctrl+Alt+R (CMD+Option+R no Mac)
+### 3. As respostas aparecem em abas lado a lado
+
+### Variáveis:
+### - Use @notas para criar e reutilizar valores
+### - Exemplo:
+###   @taskId = 550e8400-e29b-41d4-a716-446655440000
+###   GET {{apiBase}}/tasks/{{taskId}}
+
+### =============================================
+### SCRIPTS ÚTEIS PARA DOCUMENTAÇÃO
+### =============================================
+
+### Script para extrair ID da resposta anterior
+### Copie e cole o ID da resposta de criação de tarefa
+
+@taskId = 
+
+### Depois use em requisições subsequentes:
+### GET {{apiBase}}/tasks/{{taskId}}
+
